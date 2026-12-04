@@ -1,5 +1,13 @@
 # Release notes
 
+## 1.17.0 - 2026-12-04
+
+### New
+
+- **Claude Fable 5.2**: replaces Fable 5.1.
+- **GPT-6.2 Astra** and **GPT-6.2 Sol**: replace GPT-6 Astra and GPT-6 Sol. GPT-6.2 Sol is the new default OpenAI model.
+- **.NET 11**: Recall now runs on .NET 11.
+
 ## 1.16.1 - 2026-11-21
 
 ### Fixed

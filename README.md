@@ -346,7 +346,7 @@ dotnet build LearningPortal.slnx              # build everything
 dotnet run --project src/LearningPortal.Web   # run locally
 ```
 
-Built with .NET 10 and Blazor Server. See `CLAUDE.md` for the architecture.
+Built with .NET 11 and Blazor Server. See `CLAUDE.md` for the architecture.
 
 ## About this project
 

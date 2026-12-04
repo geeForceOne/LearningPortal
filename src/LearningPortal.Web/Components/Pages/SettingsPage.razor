@@ -97,7 +97,7 @@ else
                         <strong>@AppInfo.KeySafetyTitle</strong>
                         <p class="key-safety">@AppInfo.KeySafety</p>
                         <p class="key-safety">
-                            For Claude: set a monthly spend limit under Settings &rsaquo; Billing &rsaquo; Spend limits in the Claude Console, and choose an
+                            For Claude: set a monthly spend limit under Spending &amp; usage &rsaquo; Spend limits in the Claude Console, and choose an
                             expiration when you <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener noreferrer">create the key</a>.
                         </p>
                         <p class="key-safety">
@@ -241,7 +241,8 @@ else
     private async Task SetThemeAsync(Theme theme)
     {
         _theme = theme;
-        await JS.InvokeVoidAsync("lpApplyTheme", theme.ToString().ToLowerInvariant());
+        // The saved theme still applies on the next load if the browser call fails.
+        try { await JS.InvokeVoidAsync("lpApplyTheme", theme.ToString().ToLowerInvariant()); } catch (JSException) { }
         await Settings.SetThemeAsync(await UserIdAsync(), theme, PageToken);
     }
 

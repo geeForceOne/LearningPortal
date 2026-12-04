@@ -22,10 +22,9 @@ note (pre-approved). Mention other open Recall ideas in one line; never queue th
   bundled libs in `src/LearningPortal.Web/wwwroot/lib`.
 - Patch/minor: bump, build, test. Major or breaking: ask (step 1.4). Check release notes of the Anthropic
   SDK, PdfPig, OpenXml and EF Core against the official docs.
-- Deferred by the user: MailKit 5, .NET 11 packages. Mention MailKit again, don't bump it.
 
 ## 3. Monthly model and price check (only when the month differs from the last release month)
-Last release month: **November 2026**. Update this line after every release.
+Last release month: **December 2026**. Update this line after every release.
 1. Read the official Anthropic and OpenAI model and pricing pages (never from memory).
 2. Update `AiModels` in `src/LearningPortal.Core/Ai/AiClient.cs`: models, defaults, prices,
    `CachedInputPrice`, `CacheWriteFactor`, long-prompt factors; set `AiModels.PricesAsOf`.

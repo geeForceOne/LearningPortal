@@ -50,13 +50,15 @@
     private bool _requestsOpen;
 
     [SupplyParameterFromForm]
-    private LoginInput Input { get; set; } = new();
+    private LoginInput Input { get; set; } = default!;
 
     [SupplyParameterFromQuery]
     private string? ReturnUrl { get; set; }
 
     protected override async Task OnInitializedAsync()
     {
+        Input ??= new();
+
         // No accounts yet: the first person to arrive sets up the admin account.
         if (!UserManager.Users.Any())
         {

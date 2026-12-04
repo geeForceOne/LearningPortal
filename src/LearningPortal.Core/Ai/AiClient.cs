@@ -173,11 +173,11 @@ public static class AiModels
 {
     // Default model per provider; users can change them in Settings.
     public const string DefaultClaude = "claude-opus-5-5";
-    public const string DefaultOpenAi = "gpt-6.1-sol";
+    public const string DefaultOpenAi = "gpt-6.2-sol";
 
     // Neither provider's API reports prices, so these are copied from their pricing pages.
     // Update the list and this date together.
-    public const string PricesAsOf = "November 2026";
+    public const string PricesAsOf = "December 2026";
     public const string ClaudePricingUrl = "https://platform.claude.com/docs/en/about-claude/pricing";
     public const string OpenAiPricingUrl = "https://developers.openai.com/api/docs/pricing";
 
@@ -205,11 +205,14 @@ public static class AiModels
         new Dictionary<string, (string, string)>
         {
             ["claude-haiku-4-5"] = ("Claude Haiku 4.5", "claude-haiku-5-5"),
+            ["claude-fable-5-1"] = ("Claude Fable 5.1", "claude-fable-5-2"),
+            ["gpt-6-astra"] = ("GPT-6 Astra", "gpt-6.2-astra"),
+            ["gpt-6-sol"] = ("GPT-6 Sol", "gpt-6.2-sol"),
         };
 
     public static readonly IReadOnlyList<AiModelInfo> Claude =
     [
-        new("claude-fable-5-1", "Claude Fable 5.1", "Anthropic's most capable model. Best for very dense or technical material, at a premium price.", 10m, 50m, 0.25m),
+        new("claude-fable-5-2", "Claude Fable 5.2", "Anthropic's most capable model. Best for very dense or technical material, at a premium price.", 8m, 40m, 0.20m),
         new("claude-opus-5-5", "Claude Opus 5.5", "Newest Opus: top quality at a lower price than Opus 5.", 4m, 20m, 0.20m),
         new("claude-opus-5", "Claude Opus 5", "Highly capable all-rounder for writing and grading questions.", 5m, 25m, 0.50m),
         new("claude-sonnet-5-5", "Claude Sonnet 5.5", "Newest Sonnet: strong quality at a much lower price. A good everyday choice.", 2m, 10m, 0.10m),
@@ -220,13 +223,13 @@ public static class AiModels
 
     public static readonly IReadOnlyList<AiModelInfo> OpenAi =
     [
-        new("gpt-6-astra", "GPT-6 Astra", "OpenAI's most capable model, at a premium price.", 10m, 50m, 1m)
+        new("gpt-6.2-astra", "GPT-6.2 Astra", "OpenAI's most capable model, at a premium price.", 8m, 40m, 0.40m)
             { LongPromptTokens = 272_000, LongPromptFactor = 2m, LongPromptOutputFactor = 1.5m },
-        new("gpt-6.1-sol", "GPT-6.1 Sol", "Newest Sol: near-Astra quality at a much lower price. A good everyday choice.", 2m, 10m, 0.10m)
+        new("gpt-6.2-sol", "GPT-6.2 Sol", "Newest Sol: near-Astra quality at a much lower price. A good everyday choice.", 2m, 10m, 0.10m)
             { LongPromptTokens = 272_000, LongPromptFactor = 2m, LongPromptOutputFactor = 1.5m },
-        new("gpt-6-sol", "GPT-6 Sol", "Previous Sol, same price as GPT-6.1 Sol. Kept for anyone who picked it.", 2m, 10m, 0.20m)
+        new("gpt-6.1-sol", "GPT-6.1 Sol", "Previous Sol, same price as GPT-6.2 Sol. Kept for anyone who picked it.", 2m, 10m, 0.10m)
             { LongPromptTokens = 272_000, LongPromptFactor = 2m, LongPromptOutputFactor = 1.5m },
-        new("gpt-6.1-terra", "GPT-6.1 Terra", "Fast and efficient, at half the price of GPT-6.1 Sol. A cheaper choice for everyday questions.", 1m, 5m, 0.05m)
+        new("gpt-6.1-terra", "GPT-6.1 Terra", "Fast and efficient, at half the price of GPT-6.2 Sol. A cheaper choice for everyday questions.", 1m, 5m, 0.05m)
             { LongPromptTokens = 272_000, LongPromptFactor = 2m, LongPromptOutputFactor = 1.5m },
         new("gpt-6-luna", "GPT-6 Luna", "Cheapest and fastest. Fine for easy recall questions; weaker on hard ones.", 0.10m, 0.50m, 0.01m)
             { LongPromptTokens = 272_000, LongPromptFactor = 2m, LongPromptOutputFactor = 1.5m },

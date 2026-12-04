@@ -403,16 +403,22 @@
             result.Reason ?? "",
             result.Link!,
             $"It works once and expires in {(lifespan.TotalDays >= 1 ? $"{lifespan.TotalDays:0} days" : $"{lifespan.TotalHours:0} hours")}.");
-        await JS.InvokeVoidAsync("learningPortal.scrollToTop");
+        try { await JS.InvokeVoidAsync("learningPortal.scrollToTop"); } catch (JSException) { }
     }
 
     private async Task CopyLinkAsync()
     {
         if (_link is null) return;
-        if (await JS.InvokeAsync<bool>("learningPortal.copyText", _link.Url))
+        if (await CopyTextAsync(_link.Url))
             Ui.Toast.Success("Link copied.");
         else
             Ui.Toast.Error("The browser didn't allow copying. Select the link and copy it by hand.");
+    }
+
+    private async Task<bool> CopyTextAsync(string text)
+    {
+        try { return await JS.InvokeAsync<bool>("learningPortal.copyText", text); }
+        catch (JSException) { return false; }
     }
 
     private async Task EditEmailAsync(UserRow u)

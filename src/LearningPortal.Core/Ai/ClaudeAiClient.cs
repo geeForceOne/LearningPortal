@@ -232,7 +232,7 @@ public sealed class ClaudeAiClient(string apiKey, string model, IAiMeter? meter 
 
     private static bool SupportsFallbacks(string model) =>
         model.StartsWith("claude-opus-5", StringComparison.Ordinal)
-        || model.StartsWith("claude-fable-5-1", StringComparison.Ordinal);
+        || model.StartsWith("claude-fable-5", StringComparison.Ordinal);
 
     private static Dictionary<string, JsonElement> ToSchemaDictionary(JsonElement schema) =>
         schema.EnumerateObject().ToDictionary(p => p.Name, p => p.Value.Clone());

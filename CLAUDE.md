@@ -19,7 +19,7 @@ docker compose up --build                     # build and run the container
 
 ## Architecture
 
-- .NET 10 (`net10.0`), Blazor Server, interactive server render mode, prerendering off.
+- .NET 11 (`net11.0`), Blazor Server, interactive server render mode, prerendering off.
 - `src/LearningPortal.Core`: all business logic (models, EF Core + SQLite, AI access, text extraction,
   generation, grading, statistics), no dependency on the web UI so a future mobile app can reuse it.
   Long-running methods take `IProgress<string>?` and a `CancellationToken`; no `Console.*` or other I/O.
@@ -59,5 +59,5 @@ docker compose up --build                     # build and run the container
   speaker notes). Old .doc/.ppt aren't supported. LaTeX, Markdown and pasted text are stored as plain text.
 - **No secrets in git:** keys, SQLite databases, Data Protection keys, uploads, .env files and local
   settings stay in the ignored `./data` folder or the volume. Check staged files before every commit.
-- **Gotcha:** don't name a component parameter `Assets` (collides with `ComponentBase.Assets` in .NET 10).
+- **Gotcha:** don't name a component parameter `Assets` (collides with `ComponentBase.Assets`, added in .NET 10).
 - Commit messages say *why*, not just what.

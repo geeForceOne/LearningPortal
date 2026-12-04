@@ -372,10 +372,16 @@ else
     private async Task CopyTokenAsync()
     {
         if (_newToken is null) return;
-        if (await JS.InvokeAsync<bool>("learningPortal.copyText", _newToken))
+        if (await CopyTextAsync(_newToken))
             Ui.Toast.Success("Token copied.");
         else
             Ui.Toast.Error("The browser didn't allow copying. Select the token and copy it by hand.");
+    }
+
+    private async Task<bool> CopyTextAsync(string text)
+    {
+        try { return await JS.InvokeAsync<bool>("learningPortal.copyText", text); }
+        catch (JSException) { return false; }
     }
 
     private async Task SetRequestsOpenAsync(bool open)

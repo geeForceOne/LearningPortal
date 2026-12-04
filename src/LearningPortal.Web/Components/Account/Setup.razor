@@ -58,10 +58,12 @@
     private readonly List<string> _errors = [];
 
     [SupplyParameterFromForm]
-    private SetupInput Input { get; set; } = new();
+    private SetupInput Input { get; set; } = default!;
 
     protected override void OnInitialized()
     {
+        Input ??= new();
+
         if (UserManager.Users.Any())
             Nav.NavigateTo("account/login");
     }
