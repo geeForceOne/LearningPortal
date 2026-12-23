@@ -1,5 +1,20 @@
 # Release notes
 
+## 1.18.0 - 2026-12-23
+
+### New
+
+- **Claude Opus 5.6** and **Claude Sonnet 5.6**: the newest Claude models, at the same prices as the 5.5 models. Opus 5.6 is the new default Claude model. The 5.5 models stay available; Opus 5 and Sonnet 5 are gone, and anyone who picked them moves to the 5.6 models. If your Anthropic account uses zero data retention, Opus 5.6 may refuse your key: pick Opus 5.5 in Settings.
+- **GPT-6.3 Astra**: replaces GPT-6.2 Astra at the same price.
+
+### Improved
+
+- **Fewer failed requests**: when a Claude model returns an answer in the wrong format, Recall now asks once more before showing an error.
+
+### Fixed
+
+- **Security updates**: this release includes fixes for .NET sign-in and for sending email. Updating is recommended.
+
 ## 1.17.0 - 2026-12-04
 
 ### New

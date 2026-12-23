@@ -11,6 +11,7 @@ namespace LearningPortal.Core.Ai;
 public sealed class ClaudeAiClient(string apiKey, string model, IAiMeter? meter = null) : IAiClient
 {
     private const string FallbackBeta = "server-side-fallback-2026-06-01";
+    private const string SchemaFailed = "schema_enforcement_failed";
 
     public async Task<string> CompleteJsonAsync(AiRequest request, CancellationToken ct)
     {
@@ -47,9 +48,18 @@ public sealed class ClaudeAiClient(string apiKey, string model, IAiMeter? meter 
         }
 
         var response = await SendAsync(client, parameters, ct);
+        var stop = StopName(response.StopReason);
+        // Models from Claude 5.6 on can, rarely, give an answer that doesn't fit the schema and say
+        // so. That answer is unusable, and a second try usually works.
+        if (stop == SchemaFailed)
+        {
+            response = await SendAsync(client, parameters, ct);
+            stop = StopName(response.StopReason);
+        }
+        if (stop == SchemaFailed)
+            throw new AiException("The AI's answer came back in the wrong format twice. Try again, or pick another model.");
 
         var text = string.Concat(response.Content.Select(b => b.TryPickText(out var t) ? t.Text : ""));
-        var stop = StopName(response.StopReason);
         if (stop == "refusal")
             throw new AiException("The AI declined to answer this request. Try rewording the material or question.");
         if (stop == "max_tokens")

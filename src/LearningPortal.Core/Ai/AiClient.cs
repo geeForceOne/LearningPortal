@@ -172,7 +172,7 @@ public sealed record AiModelInfo(string Id, string Name, string Description, dec
 public static class AiModels
 {
     // Default model per provider; users can change them in Settings.
-    public const string DefaultClaude = "claude-opus-5-5";
+    public const string DefaultClaude = "claude-opus-5-6";
     public const string DefaultOpenAi = "gpt-6.2-sol";
 
     // Neither provider's API reports prices, so these are copied from their pricing pages.
@@ -206,24 +206,27 @@ public static class AiModels
         {
             ["claude-haiku-4-5"] = ("Claude Haiku 4.5", "claude-haiku-5-5"),
             ["claude-fable-5-1"] = ("Claude Fable 5.1", "claude-fable-5-2"),
-            ["gpt-6-astra"] = ("GPT-6 Astra", "gpt-6.2-astra"),
+            ["claude-opus-5"] = ("Claude Opus 5", "claude-opus-5-6"),
+            ["claude-sonnet-5"] = ("Claude Sonnet 5", "claude-sonnet-5-6"),
+            ["gpt-6-astra"] = ("GPT-6 Astra", "gpt-6.3-astra"),
+            ["gpt-6.2-astra"] = ("GPT-6.2 Astra", "gpt-6.3-astra"),
             ["gpt-6-sol"] = ("GPT-6 Sol", "gpt-6.2-sol"),
         };
 
     public static readonly IReadOnlyList<AiModelInfo> Claude =
     [
         new("claude-fable-5-2", "Claude Fable 5.2", "Anthropic's most capable model. Best for very dense or technical material, at a premium price.", 8m, 40m, 0.20m),
-        new("claude-opus-5-5", "Claude Opus 5.5", "Newest Opus: top quality at a lower price than Opus 5.", 4m, 20m, 0.20m),
-        new("claude-opus-5", "Claude Opus 5", "Highly capable all-rounder for writing and grading questions.", 5m, 25m, 0.50m),
-        new("claude-sonnet-5-5", "Claude Sonnet 5.5", "Newest Sonnet: strong quality at a much lower price. A good everyday choice.", 2m, 10m, 0.10m),
-        new("claude-sonnet-5", "Claude Sonnet 5", "Previous Sonnet, same price as Sonnet 5.5. Kept for anyone who picked it.", 2m, 10m, 0.20m),
+        new("claude-opus-5-6", "Claude Opus 5.6", "Newest Opus: top quality for writing and grading questions.", 4m, 20m, 0.20m),
+        new("claude-opus-5-5", "Claude Opus 5.5", "Previous Opus, same price as Opus 5.6. Pick it if your Anthropic account uses zero data retention, which Opus 5.6 may refuse.", 4m, 20m, 0.20m),
+        new("claude-sonnet-5-6", "Claude Sonnet 5.6", "Newest Sonnet: strong quality at a much lower price. A good everyday choice.", 2m, 10m, 0.10m),
+        new("claude-sonnet-5-5", "Claude Sonnet 5.5", "Previous Sonnet, same price as Sonnet 5.6. Kept for anyone who picked it.", 2m, 10m, 0.10m),
         new("claude-haiku-5-5", "Claude Haiku 5.5", "Fastest and cheapest. Fine for easy recall questions; weaker on hard ones. A call with more than 100k tokens of material costs five times the listed price.", 0.10m, 0.50m, 0.01m)
             { LongPromptTokens = 100_000, LongPromptFactor = 5m },
     ];
 
     public static readonly IReadOnlyList<AiModelInfo> OpenAi =
     [
-        new("gpt-6.2-astra", "GPT-6.2 Astra", "OpenAI's most capable model, at a premium price.", 8m, 40m, 0.40m)
+        new("gpt-6.3-astra", "GPT-6.3 Astra", "OpenAI's most capable model, at a premium price.", 8m, 40m, 0.40m)
             { LongPromptTokens = 272_000, LongPromptFactor = 2m, LongPromptOutputFactor = 1.5m },
         new("gpt-6.2-sol", "GPT-6.2 Sol", "Newest Sol: near-Astra quality at a much lower price. A good everyday choice.", 2m, 10m, 0.10m)
             { LongPromptTokens = 272_000, LongPromptFactor = 2m, LongPromptOutputFactor = 1.5m },
